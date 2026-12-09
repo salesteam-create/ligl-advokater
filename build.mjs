@@ -2,12 +2,13 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { page } from './src/layout.mjs';
+import homeEn from './src/pages/home-en.mjs';
 import home from './src/pages/home.mjs';
 import practice from './src/pages/practice.mjs';
 import how from './src/pages/how.mjs';
 import people from './src/pages/people.mjs';
 
-const pages = [home, ...practice, ...how, ...people];
+const pages = [homeEn, home, ...practice, ...how, ...people];
 const out = 'docs';
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

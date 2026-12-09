@@ -143,3 +143,32 @@
     render();
   }
 })();
+
+// English landing page: article filter chips and search
+(function () {
+  var box = document.querySelector('[data-articles]');
+  if (!box) return;
+  var cards = box.querySelectorAll('[data-cat]');
+  var chips = box.querySelectorAll('[data-filter]');
+  var search = box.querySelector('[data-search]');
+  var empty = box.querySelector('.art-empty');
+  var cat = 'all';
+  function apply() {
+    var q = (search && search.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = (cat === 'all' || c.getAttribute('data-cat') === cat) && (!q || c.textContent.toLowerCase().indexOf(q) > -1);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cat = b.getAttribute('data-filter');
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  if (search) search.addEventListener('input', apply);
+})();

@@ -17,7 +17,7 @@ const profile = ({ file, name, first, quote, intro, areas, cases, background, ro
 <section class="profile-hero">
   ${portrait('Portrett i full bredde kommer', '', name)}
   <div class="profile-intro">
-    <nav class="crumbs" aria-label="Brødsmuler"><a href="index.html">Forside</a><span aria-hidden="true">/</span><a href="advokatene.html">Advokatene</a><span aria-hidden="true">/</span><span>${name}</span></nav>
+    <nav class="crumbs" aria-label="Brødsmuler"><a href="forside.html">Forside</a><span aria-hidden="true">/</span><a href="advokatene.html">Advokatene</a><span aria-hidden="true">/</span><span>${name}</span></nav>
     <h1 class="h1-display">${name}</h1>
     <div class="contact-line">
       <span>Advokat og partner</span>
@@ -93,7 +93,7 @@ const lawyers = {
   title: 'Advokatene | LIGL advokater',
   description: 'Morten B. Tidemann og Fredny Bade, advokater og partnere i LIGL advokater.',
   body: `
-${pageHero({ crumbs: [{ label: 'Forside', href: 'index.html' }, { label: 'Advokatene' }], title: 'Advokatene', lead: 'To advokater. Begge tar telefonen.', img: 'advokatene.jpg' })}
+${pageHero({ crumbs: [{ label: 'Forside', href: 'forside.html' }, { label: 'Advokatene' }], title: 'Advokatene', lead: 'To advokater. Begge tar telefonen.', img: 'advokatene.jpg' })}
 <section class="section">
   <div class="wrap">
     <div class="lawyer-list">
@@ -121,7 +121,7 @@ const contact = {
   title: 'Kontakt | LIGL advokater',
   description: 'Ring, skriv eller book et møte direkte med advokatene i LIGL. Kontorer i Sandnes og Oslo.',
   body: `
-${pageHero({ crumbs: [{ label: 'Forside', href: 'index.html' }, { label: 'Kontakt' }], title: 'Kontakt', lead: 'Ring, skriv eller book et møte direkte. Korte linjer, rask oppfølging.', img: 'kontakt.jpg' })}
+${pageHero({ crumbs: [{ label: 'Forside', href: 'forside.html' }, { label: 'Kontakt' }], title: 'Kontakt', lead: 'Ring, skriv eller book et møte direkte. Korte linjer, rask oppfølging.', img: 'kontakt.jpg' })}
 <section class="section">
   <div class="wrap stack-lg">
     <div class="contact-grid">
@@ -187,7 +187,7 @@ const insights = {
   title: 'Innsikt | LIGL advokater',
   description: 'Fagartikler, kronikker og kurs fra advokatene i LIGL.',
   body: `
-${pageHero({ crumbs: [{ label: 'Forside', href: 'index.html' }, { label: 'Innsikt' }], title: 'Innsikt', lead: 'Vi skriver om det vi holder på med.', img: 'innsikt-5.jpg' })}
+${pageHero({ crumbs: [{ label: 'Forside', href: 'forside.html' }, { label: 'Innsikt' }], title: 'Innsikt', lead: 'Vi skriver om det vi holder på med.', img: 'innsikt-5.jpg' })}
 <section class="section">
   <div class="wrap">
     <div class="post-grid">

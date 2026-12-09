@@ -35,7 +35,7 @@ const how = {
   title: 'Slik jobber vi | LIGL advokater',
   description: 'Én advokat gjennom hele saken, teknologi der andre bruker bemanning, og effektiviseringen tilfaller deg.',
   body: `
-${pageHero({ crumbs: [{ label: 'Forside', href: 'index.html' }, { label: 'Slik jobber vi' }], title: 'Slik jobber vi', img: 'slik-jobber-vi.jpg' })}
+${pageHero({ crumbs: [{ label: 'Forside', href: 'forside.html' }, { label: 'Slik jobber vi' }], title: 'Slik jobber vi', img: 'slik-jobber-vi.jpg' })}
 <section class="section">
   <div class="wrap principles">
     <nav class="toc" aria-label="På denne siden">
@@ -60,7 +60,7 @@ const pricing = {
   title: 'Priser | LIGL advokater',
   description: 'Vi fakturerer etter medgått tid, uten teknologitillegg. På dokumenttungt arbeid bruker vi minst 30–50 % færre timer.',
   body: `
-${pageHero({ crumbs: [{ label: 'Forside', href: 'index.html' }, { label: 'Slik jobber vi', href: 'slik-jobber-vi.html' }, { label: 'Priser' }], title: 'Priser', lead: 'Vi fakturerer etter medgått tid. Det interessante er hvor mye tid som medgår.', img: 'priser.jpg' })}
+${pageHero({ crumbs: [{ label: 'Forside', href: 'forside.html' }, { label: 'Slik jobber vi', href: 'slik-jobber-vi.html' }, { label: 'Priser' }], title: 'Priser', lead: 'Vi fakturerer etter medgått tid. Det interessante er hvor mye tid som medgår.', img: 'priser.jpg' })}
 <section class="section">
   <div class="wrap stack-lg">
     <div class="stack">

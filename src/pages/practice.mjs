@@ -2,7 +2,7 @@ import { ph, pageHero, ctaBand, practiceAreas, practiceCards, eyebrow } from '..
 
 const list = (items, cls = '') => `<ul class="checklist ${cls}">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const area = (slug) => practiceAreas.find((a) => a.slug === slug);
-const crumbs = (name) => [{ label: 'Forside', href: 'index.html' }, { label: 'Fagområder', href: 'fagomrader.html' }, { label: name }];
+const crumbs = (name) => [{ label: 'Forside', href: 'forside.html' }, { label: 'Fagområder', href: 'fagomrader.html' }, { label: name }];
 
 const practicePage = ({ slug, lead, prose, aside, cta, description }) => {
   const a = area(slug);
@@ -146,7 +146,7 @@ const overview = {
   title: 'Fagområder | LIGL advokater',
   description: 'Fire fagområder: Corporate og M&A, immaterialrett og teknologi, arbeidsrett, tvisteløsning og prosedyre.',
   body: `
-${pageHero({ crumbs: [{ label: 'Forside', href: 'index.html' }, { label: 'Fagområder' }], title: 'Fagområder', lead: 'Fire felt. Ingen forsøk på å dekke alt annet.', img: 'bibliotek.jpg' })}
+${pageHero({ crumbs: [{ label: 'Forside', href: 'forside.html' }, { label: 'Fagområder' }], title: 'Fagområder', lead: 'Fire felt. Ingen forsøk på å dekke alt annet.', img: 'bibliotek.jpg' })}
 <section class="section">
   <div class="wrap stack-xl">
     ${practiceCards()}

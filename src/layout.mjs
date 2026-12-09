@@ -91,9 +91,9 @@ const nav = (active) => {
   const howActive = active === 'slik-jobber-vi.html' || active === 'priser.html';
   const lawyersActive = ['advokatene.html', 'morten-b-tidemann.html', 'fredny-bade.html'].includes(active);
   return `
-<header class="site-header${active === 'index.html' ? ' site-header--overlay' : ''}">
+<header class="site-header${active === 'forside.html' ? ' site-header--overlay' : ''}">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="LIGL advokater, til forsiden"><img src="assets/img/logo-white.png" alt="LIGL advokater" width="95" height="30"></a>
+    <a class="logo" href="forside.html" aria-label="LIGL advokater, til forsiden"><img src="assets/img/logo-white.png" alt="LIGL advokater" width="95" height="30"></a>
     <button class="menu-toggle" type="button" aria-label="Meny" aria-expanded="false" aria-controls="hovedmeny"><span></span></button>
     <nav class="nav" id="hovedmeny" aria-label="Hovedmeny">
       <ul>
@@ -121,7 +121,7 @@ const nav = (active) => {
           <button class="nav-link lang-btn" type="button" aria-expanded="false" aria-label="Språk: norsk">NO <span class="flag" aria-hidden="true">${flagNo}</span></button>
           <div class="sub sub--right">
             <span class="sub-item is-active" aria-current="true">Norsk</span>
-            <span class="sub-item is-disabled" aria-disabled="true">English (kommer)</span>
+            <a href="index.html" lang="en">English</a>
           </div>
         </div>
         <a class="btn btn-white" href="kontakt.html#book">Book 20 minutter</a>
@@ -136,7 +136,7 @@ const footer = () => `
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
-      <a class="footer-logo" href="index.html" aria-label="LIGL advokater, til forsiden"><img src="assets/img/logo-white.png" alt="LIGL advokater" width="292" height="91"></a>
+      <a class="footer-logo" href="forside.html" aria-label="LIGL advokater, til forsiden"><img src="assets/img/logo-white.png" alt="LIGL advokater" width="292" height="91"></a>
       <div class="footer-cols">
         <div class="footer-col">
           <h4>Naviger</h4>
@@ -176,7 +176,9 @@ const footer = () => `
       <span>Powered by KILOWOTT</span>
     </div>
   </div>
-</footer>
+</footer>`;
+
+const protoBar = `
 <div class="proto-bar" role="region" aria-label="Prototypeverktøy">
   <strong>Prototype</strong><span class="proto-text">Felt i [klammer] mangler fakta</span>
   <button type="button" data-ph-toggle aria-pressed="true">Skjul plassholdere</button>
@@ -211,17 +213,17 @@ export const head = ({ title, description, extraLd }) => `<meta charset="utf-8">
 <script type="application/ld+json">${JSON.stringify(extraLd || orgLd)}</script>`;
 
 // Full standalone document (used for every page in docs/)
-export const page = ({ file, title, description, body, extraLd }) => `<!doctype html>
-<html lang="nb">
+export const page = ({ file, title, description, body, extraLd, lang = 'nb', header, footer: foot, bodyClass }) => `<!doctype html>
+<html lang="${lang}">
 <head>
 ${head({ title, description, extraLd })}
 </head>
-<body>
-${nav(file)}
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+${header ? header() : nav(file)}
 <main>
 ${body}
 </main>
-${footer()}
+${foot ? foot() : footer() + protoBar}
 <script src="assets/js/site.js"></script>
 </body>
 </html>

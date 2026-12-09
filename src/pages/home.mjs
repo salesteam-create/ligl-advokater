@@ -48,7 +48,7 @@ const caseCard = (img, area, reverse = false) => `
       </article>`;
 
 export default {
-  file: 'index.html',
+  file: 'forside.html',
   title: 'LIGL advokater',
   description: 'Tung forretningsjuss rett fra partner. Corporate og M&A, immaterialrett og teknologi, arbeidsrett, tvisteløsning og prosedyre.',
   body: `
