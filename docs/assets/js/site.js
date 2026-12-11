@@ -126,9 +126,9 @@
     var draw = function (force) {
       if (!force && Math.abs(cur - drawn) < 0.004) return;
       var f = Math.max(0, Math.min(N - 1, cur));
-      var i0 = nearest(Math.floor(f)), i1 = nearest(Math.min(N - 1, Math.ceil(f)));
+      // nearest single frame: blending neighbours doubled fine detail as the camera drifts
+      var i0 = nearest(Math.round(f));
       if (i0 < 0) return;
-      var mix = i1 !== i0 ? f - Math.floor(f) : 0;
       var W = canvas.width, H = canvas.height, fw = 1600, fh = 900;
       // fit the frame between the labels (top) and the quote (bottom)
       var dpr = W / canvas.clientWidth, vh = H / dpr;
@@ -141,8 +141,6 @@
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, W, H);
       ctx.drawImage(frames[i0], dx, dy, dw, dh);
-      // blend toward the next frame for motion between rendered frames
-      if (mix > 0.02) { ctx.globalAlpha = mix; ctx.drawImage(frames[i1], dx, dy, dw, dh); ctx.globalAlpha = 1; }
       // feather the frame's edges into the black page so nothing ever looks cut off
       var fade = function (x0, y0, x1, y1, rx, ry, rw, rh) {
         var g = ctx.createLinearGradient(x0, y0, x1, y1);
