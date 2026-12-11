@@ -136,7 +136,7 @@ export default {
   </div>
 </section>
 
-<section class="glass-scroll" data-glass data-frames="219" data-ready="false" aria-labelledby="how-title">
+<section class="glass-scroll" data-glass data-frames="219" aria-labelledby="how-title">
   <div class="glass-sticky">
     <canvas class="glass-canvas" aria-hidden="true"></canvas>
     <img class="glass-still" src="assets/glass/d/0219.webp" alt="Fem glassplater stablet med ikoner for teknologi, juridisk ekspertise, forretningsforståelse, samarbeid og resultat, toppet med LIGL-logoen" width="1600" height="900" loading="lazy">

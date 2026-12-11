@@ -125,12 +125,16 @@
       if (i < 0 || (i === drawn && !force)) return;
       var img = frames[i], W = canvas.width, H = canvas.height;
       var fw = img.naturalWidth, fh = img.naturalHeight;
-      // cover on landscape; on portrait keep the stack in view (frame centre-bottom)
-      var s = W / H >= fw / fh ? W / fw : Math.min(H / fh, (W / fw) * 1.6);
+      // fit the frame between the labels (top) and the quote (bottom)
+      var dpr = W / canvas.clientWidth, vh = H / dpr;
+      var top = Math.min(240, Math.max(200, vh * 0.26)) * dpr;
+      var bottom = Math.min(140, Math.max(110, vh * 0.14)) * dpr;
+      var areaH = H - top - bottom;
+      var s = W / H >= 1 ? Math.min(W / fw, areaH / fh) * 1.08 : (W / fw) * 1.55;
       var dw = fw * s, dh = fh * s;
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, W, H);
-      ctx.drawImage(img, (W - dw) / 2, H * 0.6 - dh * 0.6, dw, dh);
+      ctx.drawImage(img, (W - dw) / 2, top + (areaH - dh) / 2, dw, dh);
       drawn = i;
     };
 
