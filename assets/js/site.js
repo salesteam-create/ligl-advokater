@@ -75,7 +75,7 @@
 
   // "Slik jobber vi": rendered glass stack scrubbed by scroll (canvas image sequence)
   var glass = document.querySelector('[data-glass]');
-  if (glass && window.HTMLCanvasElement) {
+  if (glass && window.HTMLCanvasElement && glass.getAttribute('data-ready') !== 'false') {
     var N = +glass.getAttribute('data-frames');
     var canvas = glass.querySelector('.glass-canvas');
     var ctx = canvas.getContext('2d');
