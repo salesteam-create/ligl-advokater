@@ -7,7 +7,8 @@ import practice from './src/pages/practice.mjs';
 import how from './src/pages/how.mjs';
 import people from './src/pages/people.mjs';
 
-const pages = [home, ...practice, ...how, ...people];
+// Demo build: only the homepage, which now holds just the glass stacking section
+const pages = [home];
 const out = 'docs';
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

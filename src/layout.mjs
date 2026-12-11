@@ -211,17 +211,17 @@ export const head = ({ title, description, extraLd }) => `<meta charset="utf-8">
 <script type="application/ld+json">${JSON.stringify(extraLd || orgLd)}</script>`;
 
 // Full standalone document (used for every page in docs/)
-export const page = ({ file, title, description, body, extraLd }) => `<!doctype html>
+export const page = ({ file, title, description, body, extraLd, bare }) => `<!doctype html>
 <html lang="nb">
 <head>
 ${head({ title, description, extraLd })}
 </head>
-<body>
-${nav(file)}
+<body${bare ? ' class="bare"' : ''}>
+${bare ? '' : nav(file)}
 <main>
 ${body}
 </main>
-${footer()}
+${bare ? '' : footer()}
 <script src="assets/js/site.js"></script>
 </body>
 </html>
