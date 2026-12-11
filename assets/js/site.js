@@ -73,47 +73,107 @@
     document.querySelectorAll('.principle[id]').forEach(function (s) { io.observe(s); });
   }
 
-  // "Slik jobber vi" on the homepage: scroll-driven stacking plates
-  var how = document.querySelector('[data-how]');
-  if (how) {
-    var plates = how.querySelectorAll('.iso-plate');
-    var steps = how.querySelectorAll('.how-step');
-    var n = plates.length;
-    var motionOK = !window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var ticking = false;
-    var ease = function (x) { return 1 - Math.pow(1 - x, 3); };
-    var update = function () {
-      ticking = false;
-      if (!how.classList.contains('is-scrubbing')) return;
-      var rect = how.getBoundingClientRect();
-      var span = how.offsetHeight - window.innerHeight;
-      var p = Math.min(1, Math.max(0, -rect.top / span));
-      // Leave a short hold at the end so the finished stack is seen before the page moves on
-      var prog = Math.min(1, p / 0.85) * n;
-      var active = Math.min(n - 1, Math.floor(prog));
-      plates.forEach(function (pl, i) {
-        var t = Math.min(1, Math.max(0, prog - i));
-        pl.style.setProperty('--t', ease(t).toFixed(3));
-        pl.classList.toggle('is-active', i === active && t > 0);
-      });
-      steps.forEach(function (st, i) {
-        st.classList.toggle('is-active', i === active);
-        st.classList.toggle('is-done', i < active);
+  // "Slik jobber vi": rendered glass stack scrubbed by scroll (canvas image sequence)
+  var glass = document.querySelector('[data-glass]');
+  if (glass && window.HTMLCanvasElement) {
+    var N = +glass.getAttribute('data-frames');
+    var canvas = glass.querySelector('.glass-canvas');
+    var ctx = canvas.getContext('2d');
+    var labels = [].slice.call(glass.querySelectorAll('.glass-label'));
+    var quote = glass.querySelector('.glass-quote');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var frames = new Array(N), loaded = new Array(N), started = false;
+    var set = window.innerWidth <= 760 ? 'm' : 'd';
+    var pad = function (i) { return ('000' + (i + 1)).slice(-4); };
+    var cur = 0, target = 0, drawn = -1, raf = 0;
+
+    var load = function () {
+      if (started) return;
+      started = true;
+      // first, last and every 8th frame first so scrubbing works early, then fill in
+      var order = [], seen = {};
+      [0, N - 1].concat(Array.from({ length: N }, function (_, i) { return i; }).filter(function (i) { return i % 8 === 0; }))
+        .concat(Array.from({ length: N }, function (_, i) { return i; }))
+        .forEach(function (i) { if (!seen[i]) { seen[i] = 1; order.push(i); } });
+      order.forEach(function (i) {
+        var img = new Image();
+        img.decoding = 'async';
+        img.onload = function () { loaded[i] = true; if (Math.round(cur) === i || drawn < 0) draw(true); };
+        img.src = 'assets/glass/' + set + '/' + pad(i) + '.webp';
+        frames[i] = img;
       });
     };
-    var request = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } };
-    var setMode = function () {
-      var on = motionOK && window.innerWidth > 900 && window.innerHeight >= 680;
-      how.classList.toggle('is-scrubbing', on);
-      if (!on) {
-        plates.forEach(function (pl) { pl.style.removeProperty('--t'); pl.classList.remove('is-active'); });
-        steps.forEach(function (st) { st.classList.remove('is-active', 'is-done'); });
+
+    var size = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      drawn = -1;
+      draw(true);
+    };
+
+    var nearest = function (i) {
+      for (var d = 0; d < N; d++) {
+        if (loaded[i - d]) return i - d;
+        if (loaded[i + d]) return i + d;
       }
-      update();
+      return -1;
     };
-    window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', setMode);
-    setMode();
+
+    var draw = function (force) {
+      var i = nearest(Math.max(0, Math.min(N - 1, Math.round(cur))));
+      if (i < 0 || (i === drawn && !force)) return;
+      var img = frames[i], W = canvas.width, H = canvas.height;
+      var fw = img.naturalWidth, fh = img.naturalHeight;
+      // cover on landscape; on portrait keep the stack in view (frame centre-bottom)
+      var s = W / H >= fw / fh ? W / fw : Math.min(H / fh, (W / fw) * 1.6);
+      var dw = fw * s, dh = fh * s;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(img, (W - dw) / 2, H * 0.6 - dh * 0.6, dw, dh);
+      drawn = i;
+    };
+
+    var progress = function () {
+      var r = glass.getBoundingClientRect();
+      var span = glass.offsetHeight - window.innerHeight;
+      var p = Math.min(1, Math.max(0, -r.top / span));
+      return Math.min(1, p / 0.9) * (N - 1); // short hold on the finished stack
+    };
+
+    var ui = function (f) {
+      var active = 0;
+      labels.forEach(function (l, i) { if (f + 1 >= +l.getAttribute('data-from')) active = i; });
+      var end = f + 1 >= +quote.getAttribute('data-from');
+      labels.forEach(function (l, i) { l.classList.toggle('is-on', !end && i === active); });
+      quote.classList.toggle('is-on', end);
+    };
+
+    var tick = function () {
+      raf = 0;
+      cur += (target - cur) * 0.16; // ease toward the scroll position for a fluid scrub
+      if (Math.abs(target - cur) < 0.05) cur = target;
+      draw(false);
+      ui(cur);
+      if (cur !== target) raf = requestAnimationFrame(tick);
+    };
+
+    var onScroll = function () {
+      target = progress();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    if (!reduce) {
+      glass.classList.add('is-scrubbing');
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { if (es[0].isIntersecting) load(); }, { rootMargin: '1500px 0px' }).observe(glass);
+      } else { load(); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', size);
+      size();
+      cur = target = progress();
+      ui(cur);
+    }
   }
 
   // Booking mock: stands in for the Calendly embed

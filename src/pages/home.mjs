@@ -14,12 +14,13 @@ const flow = [
   { icon: icons.doc, label: 'Resultat' },
 ];
 
-const principles = [
-  { n: '01', icon: icons.person, title: 'Én advokat gjennom hele saken', id: 'en-advokat', text: 'Advokaten du møter i første samtale, skriver avtalen, forhandler den og fører saken i retten.' },
-  { n: '02', icon: icons.chip, title: 'Teknologi der andre bruker bemanning', id: 'teknologi', text: 'Vi har brukt kunstig intelligens i juridisk produksjon siden 2014. Vurderingene gjør vi selv.' },
-  { n: '03', icon: icons.clock, title: 'Effektiviseringen tilfaller deg', id: 'effektivisering', text: 'Ingen teknologitillegg. Minst 30–50&nbsp;% færre timer på dokumenttungt arbeid.' },
-  { n: '04', icon: icons.briefcase, title: 'Korte linjer', id: 'korte-linjer', text: 'Ingen godkjenningsledd du må vente på. Du vet alltid hvem du skal ringe.' },
-  { n: '05', icon: icons.handshake, title: 'Vi har få bindinger', id: 'fa-bindinger', text: 'Vi kan ofte ta oppdrag som større miljøer må avslå på grunn av interessekonflikt.' },
+// Layers in the rendered glass stack (assets/glass): label shows from the frame its plate starts to fall
+const layers = [
+  { name: 'Teknologi', from: 1 },
+  { name: 'Juridisk ekspertise', from: 32 },
+  { name: 'Forretningsforståelse', from: 61 },
+  { name: 'Samarbeid', from: 90 },
+  { name: 'Resultat', from: 119 },
 ];
 
 const pricing = ['Ingen teknologitillegg', 'Anslag i forkant', 'Fastpris der oppdraget lar seg avgrense', 'Fast månedlig beløp som alternativ', 'Innsparingen er din'];
@@ -135,34 +136,20 @@ export default {
   </div>
 </section>
 
-<section class="how-scroll" data-how aria-labelledby="how-title">
-  <div class="how-sticky">
-    <div class="wrap how-stage">
+<section class="glass-scroll" data-glass data-frames="219" aria-labelledby="how-title">
+  <div class="glass-sticky">
+    <canvas class="glass-canvas" aria-hidden="true"></canvas>
+    <img class="glass-still" src="assets/glass/d/0219.webp" alt="Fem glassplater stablet med ikoner for teknologi, juridisk ekspertise, forretningsforståelse, samarbeid og resultat, toppet med LIGL-logoen" width="1600" height="900" loading="lazy">
+    <div class="wrap glass-ui">
       <div class="center-head">
         ${eyebrow('Slik jobber vi', { center: true })}
         <h2 class="h2" id="how-title">En annen måte å jobbe på.</h2>
       </div>
-      <div class="how-grid">
-        <div class="iso-stack" aria-hidden="true">
-          ${principles.map((p, i) => `<span class="iso-plate" style="--i:${i}"><span class="iso-face">${p.icon}<span class="iso-num">${p.n}</span></span></span>`).join('')}
-        </div>
-        <ol class="how-steps">
-          ${principles.map((p) => `
-          <li class="how-step">
-            <a href="slik-jobber-vi.html#${p.id}">
-              <span class="how-step-num">${p.n}</span>
-              <span class="how-step-body"><span class="how-step-title">${p.title}</span><span class="how-step-text">${p.text}</span></span>
-            </a>
-          </li>`).join('')}
-        </ol>
-      </div>
+      <ol class="glass-labels">
+        ${layers.map((l, i) => `<li class="glass-label" data-from="${l.from}"><span class="glass-num">0${i + 1}</span><span class="glass-name">${l.name}</span></li>`).join('')}
+      </ol>
+      <p class="glass-quote" data-from="170">Vi lover ikke umiddelbare svar. Vi lover direkte tilgang til den som er ansvarlig for saken din.</p>
     </div>
-  </div>
-</section>
-<section class="section section--black how-outro">
-  <div class="wrap stack-xl">
-    <hr class="rule rule--light">
-    <p class="how-quote">Ingen langdryge interne beslutningslinjer. Vi tilstreber svært rask oppfølging, og du vet alltid hvem du skal ringe.</p>
   </div>
 </section>
 
